@@ -1,0 +1,23 @@
+[
+  {
+    "Dni": "66615625",
+    "Nombre": "Jean",
+    "Apellido": "Ortega",
+    "Sueldo": 2500.0,
+    "FechaIngreso": "1996-05-15T00:00:00"
+  },
+  {
+    "Dni": "45454545",
+    "Nombre": "Tadeo",
+    "Apellido": "Jones",
+    "Sueldo": 2000.0,
+    "FechaIngreso": "1989-01-14T00:00:00"
+  },
+  {
+    "Dni": "60708090",
+    "Nombre": "Davy",
+    "Apellido": "Jones",
+    "Sueldo": 1000.0,
+    "FechaIngreso": "2005-12-25T00:00:00"
+  }
+]

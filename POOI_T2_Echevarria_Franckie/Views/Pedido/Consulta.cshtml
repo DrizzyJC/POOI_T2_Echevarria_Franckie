@@ -1,0 +1,42 @@
+﻿@model IEnumerable<POOI_T2_Echevarria_Franckie.Models.Pedido>
+
+<h2>Consulta de Pedidos por Año</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Año:</label>
+    <input type="number" name="anio" required />
+    <button type="submit">Consultar</button>
+}
+
+<br />
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Apellidos</th>
+            <th>Nombres</th>
+            <th>Dirección</th>
+            <th>Ciudad Destino</th>
+        </tr>
+
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.FechaPedido.ToShortDateString()</td>
+                <td>@p.Apellidos</td>
+                <td>@p.Nombres</td>
+                <td>@p.Direccion</td>
+                <td>@p.CiudadDestino</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No se encontraron registros.</p>
+}

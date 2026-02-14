@@ -1,0 +1,44 @@
+﻿@model List<TuProyecto.Models.Trabajador>
+
+<h2>Lista de Trabajadores</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div id="mensaje" class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<table class="table">
+    <tr>
+        <th>DNI</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Sueldo</th>
+        <th>Acciones</th>
+    </tr>
+
+    @foreach (var t in Model)
+    {
+        <tr>
+            <td>@t.Dni</td>
+            <td>@t.Nombre</td>
+            <td>@t.Apellido</td>
+            <td>@t.Sueldo</td>
+            <td>
+                @Html.ActionLink("Eliminar", "Eliminar", new { dni = t.Dni })
+            </td>
+        </tr>
+    }
+</table>
+
+@Html.ActionLink("Agregar Trabajador", "Agregar")
+<br />
+@Html.ActionLink("Serializar a JSON", "Serializar")
+
+<script>
+    setTimeout(function () {
+        var mensaje = document.getElementById("mensaje");
+        if (mensaje) mensaje.style.display = "none";
+    }, 6000);
+</script>

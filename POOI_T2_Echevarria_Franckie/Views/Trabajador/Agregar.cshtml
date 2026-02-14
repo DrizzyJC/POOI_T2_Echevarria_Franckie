@@ -1,0 +1,32 @@
+﻿@model TuProyecto.Models.Trabajador
+
+<h2>Agregar Trabajador</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@using (Html.BeginForm())
+{
+    <div>
+        DNI: @Html.TextBoxFor(m => m.Dni)
+    </div>
+    <div>
+        Nombre: @Html.TextBoxFor(m => m.Nombre)
+    </div>
+    <div>
+        Apellido: @Html.TextBoxFor(m => m.Apellido)
+    </div>
+    <div>
+        Sueldo: @Html.TextBoxFor(m => m.Sueldo)
+    </div>
+    <div>
+        Fecha Ingreso: @Html.TextBoxFor(m => m.FechaIngreso, "{0:yyyy-MM-dd}", new { type = "date" })
+    </div>
+
+    <button type="submit">Guardar</button>
+}
+
